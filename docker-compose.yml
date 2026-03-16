@@ -1,0 +1,12 @@
+version: "3.9"
+services:
+  blackcars:
+    build: .
+    container_name: blackcars-store
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
